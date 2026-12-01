@@ -76,7 +76,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/complete":
             res = call("POST", "/v1/chat/completions", {
                 "model": "default", "max_tokens": 40, "reasoning_effort": "none",
-                "messages": [{"role": "user", "content": "Say hello from the dummy app in 5 words. /no_think"}],
+                "messages": [{"role": "user",
+                              "content": "Say hello from the dummy app in 5 words. /no_think"}],
             })
             return self._json(res)
         if self.path == "/api/shutdown":
