@@ -1,0 +1,253 @@
+﻿{
+    "gpu":  {
+                "name":  "NVIDIA GeForce RTX 5060",
+                "total_mb":  8151,
+                "used_mb":  1944,
+                "free_mb":  6207
+            },
+    "date":  "2026-12-01",
+    "results":  [
+                    {
+                        "model":  "qwen3:8b",
+                        "load_s":  40.1,
+                        "ollama_size_mb":  5370,
+                        "ollama_vram_mb":  5370,
+                        "gpu_offload_pct":  100.0,
+                        "context_length":  8192,
+                        "vram_delta_mb":  5475,
+                        "vram_used_total_mb":  7418,
+                        "gen_tok_s":  69.8,
+                        "prompt_tok_s":  2930.0,
+                        "long_prompt_tokens":  3407,
+                        "long_prompt_tok_s":  2826.7,
+                        "long_prompt_total_s":  1.6,
+                        "json_schema_sample":  "{\n  \"location\": \"Town Cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"sad\",\n      \"text\": \"Tom, you\u0027ve been acting strange lately. Have you been hiding something?\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"angry\",\n      \"text\": \"What are you talking about? I don\u0027t know what you\u0027re accusing me of.\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Wait, you\u0027re not going to tell her, are you?\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"neutral\",\n      \"text\": \"Ana, what are you talking about? Who are you even talking to?\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"sad\",\n      \"text\": \"I heard you two arguing last night. Tom was hiding a letter from his ex.\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"sad\",\n      \"text\": \"I didn\u0027t mean to. I just... I didn\u0027t want to hurt her.\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"angry\",\n      \"text\": \"So you\u0027re keeping secrets from me now? What else are you hiding?\"\n    }\n  ],\n  \"trust_change\": -25\n}",
+                        "json_schema_valid":  "10/10",
+                        "json_schema_median_s":  4.4,
+                        "json_schema_errors":  [
+
+                                               ],
+                        "json_json_mode_sample":  "{\n  \"location\": \"The town cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\"speaker\": \"mei\", \"emotion\": \"suspicious\", \"text\": \"Tom, you\u0027ve been acting strange lately. Did something happen?\"},\n    {\"speaker\": \"tom\", \"emotion\": \"defensive\", \"text\": \"Nothing\u0027s wrong, Mei. Why do you always assume the worst?\"},\n    {\"speaker\": \"ana\", \"emotion\": \"interested\", \"text\": \"Wait, are you two fighting? I thought you two were friends.\"},\n    {\"speaker\": \"mei\", \"emotion\": \"concerned\", \"text\": \"I\u0027m not fighting. I just think Tom is hiding something.\"},\n    {\"speaker\": \"tom\", \"emotion\": \"shocked\", \"text\": \"What are you talking about? I don\u0027t know what you mean.\"},\n    {\"speaker\": \"ana\", \"emotion\": \"curious\", \"text\": \"Maybe it\u0027s that letter you always seem to be hiding. From your ex?\"},\n    {\"speaker\": \"mei\", \"emotion\": \"angry\", \"text\": \"You knew about it? Why didn\u0027t you tell me?\"}\n  ],\n  \"trust_change\": -25\n}",
+                        "json_json_mode_valid":  "0/10",
+                        "json_json_mode_median_s":  4.1,
+                        "json_json_mode_errors":  [
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ]
+                                                  ],
+                        "samples":  {
+                                        "en_writing":  {
+                                                           "text":  "Nestled between the rolling Atlantic waves and the whispering pines, the sleepy coastal town of Seabrook has always been a place of quiet charm—until now. Beneath its picturesque cottages and salt-kissed skies, secrets stir like the tide. The town’s tight-knit community, bound by tradition and old grudges, is about to be rocked by a storm of betrayal, romance, and long-buried truth. When a mysterious fire destroys the historic lighthouse, old wounds resurface, and the past refuses to stay buried. In this small world where everyone knows your business, one misstep can change everything. As the sun sets over the sea, shadows lengthen, and whispers grow louder, Seabrook is about to become the center of a drama that will sweep the town—and its hearts—off their feet."
+                                                       },
+                                        "zh_tw_writing":  {
+                                                              "text":  "海風輕拂，潮聲低語，這個隱藏在群山與海洋之間的小鎮，總有說不完的故事。陽光灑在斑駁的石板路上，彷彿每一道裂縫都藏著秘密。人們笑談著日常，卻不知某個陰影，正悄然逼近。這裡的每一個角落，都可能藏著未解的謎團，而一場即將揭開的真相，或許會改變所有人的命運。故事，就從這片寧靜的海灘開始……",
+                                                              "simplified_only_chars":  0,
+                                                              "traditional_marker_chars":  17
+                                                          },
+                                        "zh_tw_translate":  {
+                                                                "text":  "我怎麼也想不到你竟然藏了這封信三年才告訴我，你是不是從來都不打算說出來？",
+                                                                "simplified_only_chars":  0,
+                                                                "traditional_marker_chars":  6
+                                                            },
+                                        "en_reasoning":  {
+                                                             "text":  "Mei pays $21."
+                                                         }
+                                    }
+                    },
+                    {
+                        "model":  "qwen3.5:9b",
+                        "load_s":  11.9,
+                        "ollama_size_mb":  5972,
+                        "ollama_vram_mb":  5220,
+                        "gpu_offload_pct":  87.4,
+                        "context_length":  8192,
+                        "vram_delta_mb":  5986,
+                        "vram_used_total_mb":  7913,
+                        "gen_tok_s":  42.7,
+                        "prompt_tok_s":  543.1,
+                        "long_prompt_tokens":  3403,
+                        "long_prompt_tok_s":  1115.3,
+                        "long_prompt_total_s":  3.7,
+                        "json_schema_sample":  "{\n  \"location\": \"The Town Cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"neutral\",\n      \"text\": \"You\u0027ve been staring at that envelope for five minutes, Tom. Are you going to open it or let the paper suffocate your conscience?\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"angry\",\n      \"text\": \"It\u0027s not what you think! Just some legal correspondence, maybe something about my ex\u0027s will. Stop reading into things.\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Legal correspondence from an ex? The one who stole your heart three years ago? That was her wedding invitation, wasn\u0027t it?\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"sad\",\n      \"text\": \"Ana, please. It\u0027s none of your business anymore. I\u0027m done with the past.\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"angry\",\n      \"text\": \"You\u0027re still holding onto her, aren\u0027t you? Every time she sends a scrap of paper, you treat it like gold instead of trash.\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"neutral\",\n      \"text\": \"I\u0027ve seen him look at that address book every single day for weeks. He isn\u0027t over her.\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"sad\",\n      \"text\": \"Then why did you say our future is the only one that matters when she walked back into town?\"\n    }\n  ],\n  \"trust_change\": -25\n}",
+                        "json_schema_valid":  "10/10",
+                        "json_schema_median_s":  8.6,
+                        "json_schema_errors":  [
+
+                                               ],
+                        "json_json_mode_sample":  "{\n  \"location\": \"The Rusty Spur Cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\n      \"speaker\": \"Mei\",\n      \"emotion\": \"neutral\",\n      \"text\": \"Tom, you\u0027ve been staring at that napkin for five minutes. Can we drop the silence now?\"\n    },\n    {\n      \"speaker\": \"Tom\",\n      \"emotion\": \"nervous\",\n      \"text\": \"Just thinking about your coffee order, Mei. Really.\"\n    },\n    {\n      \"speaker\": \"Mei\",\n      \"emotion\": \"suspicious\",\n      \"text\": \"Right. Because my cappuccino is the only thing you care about anymore.\"\n    },\n    {\n      \"speaker\": \"Ana\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Oh my god, stop looking at your phone!\"\n    },\n    {\n      \"speaker\": \"Tom\",\n      \"emotion\": \"angry\",\n      \"text\": \"What are you talking about? I\u0027m not hiding anything.\"\n    },\n    {\n      \"speaker\": \"Ana\",\n      \"emotion\": \"sad\",\n      \"text\": \"That envelope under your coaster isn\u0027t a napkin, Tom. It\u0027s from Sarah.\"\n    },\n    {\n      \"speaker\": \"Mei\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Sarah? Your ex? Since when?\"\n    },\n    {\n      \"speaker\": \"Tom\",\n      \"emotion\": \"guilty\",\n      \"text\": \"I didn\u0027t mean to... I just wanted to know how she was doing.\"\n    }\n  ],\n  \"trust_change\": -25\n}",
+                        "json_json_mode_valid":  "2/10",
+                        "json_json_mode_median_s":  8.5,
+                        "json_json_mode_errors":  [
+                                                      [
+                                                          "bad speaker"
+                                                      ],
+                                                      [
+                                                          "bad speaker"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad speaker"
+                                                      ]
+                                                  ],
+                        "samples":  {
+                                        "en_writing":  {
+                                                           "text":  "Welcome to Port Haven, where the sea breeze carries secrets as salty as its stories. Here, the cobblestone streets whisper of old romances and long-buried grudges, while the lighthouse beam cuts through the fog, illuminating both hope and despair. In this charming little town, a broken heart can heal in a day, yet a shattered reputation may take a lifetime to mend. From the bustling harbor filled with colorful ships to the quiet cove where lovers drift apart, every wave brings new drama to shore. Prepare yourself for a tale of friendship tested by betrayal and love blooming in the stormiest nights. This is Port Haven, where everyone knows your name, but not always your true self."
+                                                       },
+                                        "zh_tw_writing":  {
+                                                              "text":  "在大風吹拂的海岸線盡頭，「汐灣」這個名字意味著潮汐與命運交織的秘密。這裡的人們習慣用微笑掩飾傷痛，用沉默守護往事。然而，當舊漁燈再次亮起，沉睡多年的陰影卻悄然甦醒。有人說，海浪帶走的不僅是沙礫，還有被遺忘的真相。今晚，讓我們一同窺探這溫暖港灣下，那道看不見的裂痕，是誰在風中低語？",
+                                                              "simplified_only_chars":  0,
+                                                              "traditional_marker_chars":  15
+                                                          },
+                                        "zh_tw_translate":  {
+                                                                "text":  "我簡直不敢相信，你居然把那封信對我隱瞞了三年。你原本打算什麼時候告訴我？",
+                                                                "simplified_only_chars":  0,
+                                                                "traditional_marker_chars":  3
+                                                            },
+                                        "en_reasoning":  {
+                                                             "text":  "Mei pays $24."
+                                                         }
+                                    }
+                    },
+                    {
+                        "model":  "llama3.1:8b",
+                        "load_s":  3.3,
+                        "ollama_size_mb":  5073,
+                        "ollama_vram_mb":  5073,
+                        "gpu_offload_pct":  100.0,
+                        "context_length":  8192,
+                        "vram_delta_mb":  5203,
+                        "vram_used_total_mb":  6962,
+                        "gen_tok_s":  78.7,
+                        "prompt_tok_s":  2644.5,
+                        "long_prompt_tokens":  3401,
+                        "long_prompt_tok_s":  3034.0,
+                        "long_prompt_total_s":  1.4,
+                        "json_schema_sample":  "{\n  \"location\": \"The town cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    { \"speaker\": \"mei\", \"emotion\": \"angry\", \"text\": \"What\u0027s that letter?\" },\n    { \"speaker\": \"tom\", \"emotion\": \"neutral\", \"text\": \"What letter?\" },\n    { \"speaker\": \"mei\", \"emotion\": \"angry\", \"text\": \"The one you were hiding under the counter?\" },\n    { \"speaker\": \"ana\", \"emotion\": \"shocked\", \"text\": \"Wait, is that...?\" },\n    { \"speaker\": \"mei\", \"emotion\": \"sad\", \"text\": \"I saw you with her, I knew it.\" },\n    { \"speaker\": \"tom\", \"emotion\": \"angry\", \"text\": \"How did you...\" },\n    { \"speaker\": \"ana\", \"emotion\": \"neutral\", \"text\": \"Mei, what\u0027s going on?\" },\n    { \"speaker\": \"mei\", \"emotion\": \"sad\", \"text\": \"He was just trying to keep it from me.\" }\n  ],\n  \"trust_change\": -20\n}",
+                        "json_schema_valid":  "10/10",
+                        "json_schema_median_s":  3.5,
+                        "json_schema_errors":  [
+
+                                               ],
+                        "json_json_mode_sample":  "{\"location\": \"Town Cafe\", \"mood\": \"tense\", \"lines\": [{\"speaker\": \"Mei\", \"emotion\": \"sad\", \"text\": \"I swear, I saw a letter in your pocket, Tom.\"}, {\"speaker\": \"Tom\", \"emotion\": \"angry\", \"text\": \"How dare you snoop through my things, Mei!\"}, {\"speaker\": \"Ana\", \"emotion\": \"shocked\", \"text\": \"What\u0027s going on here?\"}, {\"speaker\": \"Mei\", \"emotion\": \"hurt\", \"text\": \"I just want to know the truth, Tom.\"}, {\"speaker\": \"Tom\", \"emotion\": \"defensive\", \"text\": \"It\u0027s none of your business, Mei.\"}, {\"speaker\": \"Ana\", \"emotion\": \"curious\", \"text\": \"What\u0027s going on?\"}, {\"speaker\": \"Tom\", \"emotion\": \"nervous\", \"text\": \"Nothing, Ana. Just a letter from a friend.\"}, {\"speaker\": \"Mei\", \"emotion\": \"disbelieving\", \"text\": \"A letter from a friend? At this hour?\"}], \"trust_change\": -20}",
+                        "json_json_mode_valid":  "0/10",
+                        "json_json_mode_median_s":  3.3,
+                        "json_json_mode_errors":  [
+                                                      [
+                                                          "bad speaker"
+                                                      ],
+                                                      [
+                                                          "bad speaker"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "bad speaker"
+                                                      ]
+                                                  ],
+                        "samples":  {
+                                        "en_writing":  {
+                                                           "text":  "(Soft, sweeping music plays as the camera pans over the picturesque seaside town of Ravenswood Cove)\n\nNarrator (in a warm, dramatic voice): \"Welcome to Ravenswood Cove, where the sea meets the shore and secrets lurk beneath the surface. A place where the salty air and stunning views can\u0027t mask the turmoil that simmers beneath the town\u0027s tranquil façade. Behind the quaint shops and charming bed-and-breakfasts, a complex web of relationships, rivalries, and hidden agendas is woven. For those who live and love in Ravenswood Cove, the ocean may be their haven, but it\u0027s also a reminder that the past is never far behind, and the truth can be as treacherous as the tides.\""
+                                                       },
+                                        "zh_tw_writing":  {
+                                                              "text":  "(旁白)海邊小鎮，夏日的陽光照亮了這片美麗的海岸。然而，這裡的生活並不是那麼簡單。這裡的居民們，似乎都有一些祕密。小鎮上的每個家庭，都有一個神秘的背後故事。從大富翁的家族，到年邁的海盜，似乎每個人都有一個驚人的秘密。小鎮的居民們，似乎都在隱藏著什麼。今天，將會揭開這些祕密的第一個秘幕。\n\n(旁白)在這個小鎮，無法預料的事情，總是在發生。今天，將會是另一天的開始。一個美麗的夏日，似乎將會變成一個充滿謎團的夏日。",
+                                                              "simplified_only_chars":  0,
+                                                              "traditional_marker_chars":  30
+                                                          },
+                                        "zh_tw_translate":  {
+                                                                "text":  "我實在想不到你一直把這封信撒到一邊不動也不說一個字，三整年了還是沒有說清楚。",
+                                                                "simplified_only_chars":  0,
+                                                                "traditional_marker_chars":  9
+                                                            },
+                                        "en_reasoning":  {
+                                                             "text":  "Mei pays $23."
+                                                         }
+                                    }
+                    },
+                    {
+                        "model":  "qwen3:4b",
+                        "load_s":  2.6,
+                        "ollama_size_mb":  3160,
+                        "ollama_vram_mb":  3160,
+                        "gpu_offload_pct":  100.0,
+                        "context_length":  8192,
+                        "vram_delta_mb":  3279,
+                        "vram_used_total_mb":  5028,
+                        "gen_tok_s":  117.6,
+                        "prompt_tok_s":  2537.0,
+                        "long_prompt_tokens":  3401,
+                        "long_prompt_tok_s":  4906.2,
+                        "long_prompt_total_s":  1.3,
+                        "json_schema_sample":  "{\n  \"location\": \"town cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Tom, did you get the letter from Sarah?\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"angry\",\n      \"text\": \"Mei, I don\u0027t know what you\u0027re talking about.\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Oh no... I heard you two arguing about that letter this morning.\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"sad\",\n      \"text\": \"You were hiding it, Tom. I saw you putting it in your pocket.\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"angry\",\n      \"text\": \"That\u0027s not true! I never had that letter!\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"angry\",\n      \"text\": \"Tom, you\u0027ve been lying to Mei about the letter all week!\"\n    }\n  ],\n  \"trust_change\": -25\n}",
+                        "json_schema_valid":  "10/10",
+                        "json_schema_median_s":  2.3,
+                        "json_schema_errors":  [
+
+                                               ],
+                        "json_json_mode_sample":  "{\n  \"location\": \"town cafe\",\n  \"mood\": \"tense\",\n  \"lines\": [\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Tom, did you really hide that letter from your ex?\"\n    },\n    {\n      \"speaker\": \"tom\",\n     \": \":\", \"  \t\t\t\t\t\t\t\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"angry\",\n      \"text\": \"I heard you were hiding the letter, Tom! Why didn\u0027t you tell Mei?\"\n    },\n    {\n      \"speaker\": \"tom\",\n      \"emotion\": \"sad\",\n      \"text\": \"I didn\u0027t want to cause a scene... but I can\u0027t explain it now.\"\n    },\n    {\n      \"speaker\": \"mei\",\n      \"emotion\": \"angry\",\n      \"text\": \"You didn\u0027t even tell me you were hiding it! This is so unfair!\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"emotion\": \"shocked\",\n      \"text\": \"Tom, you\u0027re hiding the letter? That\u0027s why you\u0027ve been acting weird!\"\n    }\n  ],\n  \"trust_change\": -25\n}",
+                        "json_json_mode_valid":  "1/10",
+                        "json_json_mode_median_s":  1.7,
+                        "json_json_mode_errors":  [
+                                                      [
+                                                          "bad emotion"
+                                                      ],
+                                                      [
+                                                          "missing trust_change",
+                                                          "bad emotion",
+                                                          "bad trust_change"
+                                                      ],
+                                                      [
+                                                          "missing trust_change",
+                                                          "lines count",
+                                                          "bad trust_change"
+                                                      ],
+                                                      [
+                                                          "missing trust_change",
+                                                          "lines count",
+                                                          "bad trust_change"
+                                                      ],
+                                                      [
+                                                          "bad emotion"
+                                                      ]
+                                                  ],
+                        "samples":  {
+                                        "en_writing":  {
+                                                           "text":  "Okay, the user wants a 120-word opening narration for a cozy but dramatic TV soap opera in a small seaside town. Hmm, they\u0027re probably a writer or creative person needing quick inspiration—maybe stuck on their next project. The \"cozy but dramatic\" combo is key: they want warmth with tension, not cliché tropes. Seaside town setting means salt air, fish markets, maybe lighthouses. Gotta avoid making it too cheesy though—soap operas thrive on emotional stakes. \n\n*checks word count* 120 words is tight. Should open with sensory details (crashing waves, fish smells) to feel immersive. Need two clear conflict hooks: one personal (like a secret past), one community-related (like a business feud). Oh! And that \"cozy\" part means showing intimacy—maybe neighbors chatting, kids playing. Must end with a punchy line to hook viewers (\"what happens when the past washes ashore?\"). \n\n*mental note*: No names yet—soap operas love mystery. Use \"she\" for the protagonist? Wait, user didn\u0027t specify gender... better keep it neutral with \"they.\" Avoid overused phrases like \"salty sea air.\" Focus on contrast: small town = close-knit but explosive. \n\n*word counting as I draft*: Opening with waves → fisherman’s cottage → secret → business rivalry → cliffhanger question. Nailed it at 118 words. Perfect—user gets exactly what they asked for without fluff.\n\u003c/think\u003e\n\nThe salt-kissed air of Seaview Cove smells of seaweed, fish, and secrets. In this tight-knit town where everyone knows your name and your last storm, one storm threatens to flood the quiet streets. Lily Chen’s weathered cottage on the cliff holds a truth she’s buried since her father’s disappearance—a secret that could unravel the town’s fragile peace. Meanwhile, the rival seafood merchants, the Kaelens and the Martells, are locked in a bitter feud over the last fishery lease, their ancient grudges simmering beneath the surface. When a storm surge threatens to wash away the evidence, the past crashes back to life. What happens when the town’s deepest fears and the sea’s oldest tides meet? Seaview Cove holds its breath… and the past is about to wash ashore. (118 words)"
+                                                       },
+                                        "zh_tw_writing":  {
+                                                              "text":  "首先，用戶要求用繁體中文（台灣用語）寫約150字的肥皂劇開場旁白。故事發生在一個海邊小鎮，語氣要溫暖但帶點懸疑。\n\n關鍵點：\n- **繁體中文（台灣用語）**：必須用台灣的繁體中文術語，避免大陸的用法。例如，台灣常用「的」、「了」的用法可能不同，但旁白是文學性文字，要自然。要注意詞彙，如「肥皂劇」在台灣也叫「連續劇」或「台劇」，但這裡指定是肥皂劇，所以用「肥皂劇」即可。台灣用語中，海邊小鎮可能用「漁村」或「海濱小鎮」。\n- **約150字**：字數要控制在150字左右，不能太短或太長。我需要計算字數。\n- **故事發生在一個海邊小: 一個海邊小鎮**：所以場景是海邊小鎮。\n- **語氣溫暖但帶點懸疑**：旁白要溫暖（例如，描述寧靜的海景、人們的生活），但要帶點懸疑（暗示有秘密、未解之谜、離奇事件）。\n\n肥皂劇開場旁白通常會設定場景、人物、引出衝突。既然是開場，要吸引觀眾，製造期待。\n\n結構建議：\n1. 開頭描述海邊小鎮的寧靜景象（溫暖）。\n2. 引入一個小事件或人物，暗示問題（懸疑）。\n3. 用溫暖的語氣，但留下疑點。\n\n例如：\n- 描述海浪、海灘、居民的日常生活。\n- 有個年輕女孩在海邊徘徊，發現異常物品（如漂流瓶、奇怪的腳印）。\n- 暗示有隱藏的故事。\n\n字數控制：目標150字。台灣用語要自然，避免過於正式。\n\n可能的內容：\n- 開場：清晨的海邊小鎮，微風輕拂。\n- 人物：小鎮的居民，如漁夫、漁女。\n- 懸疑點：一個",
+                                                              "simplified_only_chars":  0,
+                                                              "traditional_marker_chars":  55
+                                                          },
+                                        "zh_tw_translate":  {
+                                                                "text":  "嗯，用户让我把这句英文翻译成自然的繁体中文，而且要台湾用语。首先，我得仔细看看这句话的意思。原句是：“I can\u0027t believe you kept this letter from me for three years. Were you ever going to tell me?”\n\n首先，我需要理解这句话的语境。说话者对对方隐瞒信件三年感到非常惊讶，然后问对方有没有打算告诉他。这里的关键是“kept this letter from me for three years”要翻译得自然，台湾用语的话，可能需要用“藏起來”或者“瞞著我”之类的词。\n\n“Can\u0027t believe”这里应该翻译成“我完全不敢相信”或者“我完全無法相信”？不过台湾的用语可能更口语化一点，比如“我都不敢相信”或者“我完全不敢相信”。\n\n“kept this letter from me for three years” 翻译成“你藏了這封信三年不告訴我”？不过“kept from me”可能是指隐瞒，所以“瞞著我”比较贴切。比如“你瞞著我藏這封信三年”。\n\n第二句“Were you ever going to tell me?” 翻译成“你有打算告訴我嗎？”或者“你有說過要告訴我嗎？”可能更自然。台湾人可能会用“你有準備告訴我嗎？”不过可能需要更口语。\n\n先拆解句子：\n\n第一句：I can\u0027t believe you kept this letter from me for three years.\n\n“我完全不敢相信你竟然瞞著我藏這封信三年。”\n\n不过“kept this letter from me”是“藏起這封信不告訴我”，但这里可能用“瞞著我”更自然。台湾的用语中，可能“藏起來”比较常用，但“瞞著”更强调隐瞒。\n\n“for three years” 翻译成“三年”没问题。\n\n第二句：Were you ever going to tell me?\n\n“你有打算告訴我嗎？”或者“你有說過要告訴我的嗎？”\n\n不过原句是“were you ever going to tell me”，也就是“你有打算要告訴我的嗎？”，但台湾的口语可能用“你有說過要告訴我嗎？”或者“你有準備告訴我嗎？”\n\n可能需要调整句子的结构，让整个翻译更自然。\n\n比如：“我完全不敢",
+                                                                "simplified_only_chars":  45,
+                                                                "traditional_marker_chars":  13
+                                                            },
+                                        "en_reasoning":  {
+                                                             "text":  "Okay, let\u0027s try to figure out how much Mei pays for the muffins. The problem says the bakery sells muffins at 3 for $5. So that\u0027s a 3-pack for $5. Then Mei buys 10 muffins. She uses as many 3-packs as possible and the rest at $2 each. Hmm, so first, I need to figure out how many 3-packs she can get from 10 muffins. \n\nLet me think. If a 3-pack is 3 muffins, then how many full 3-packs are in 10? Let\u0027s divide 10 by 3. 3 times 3 is 9, so that\u0027s 3 packs (since 3*3=9 muffins), which leaves 1 muffin. Wait, but the problem says \"the rest at $2 each\". So maybe the remaining muffins are bought individually at $2 each. But hold on, the problem says \"the rest at $2 each\"—does that mean per muffin? Let me check.\n\nWait, the problem states: \"using as many 3-packs as possible and the rest at $2 each\". So the 3-packs are $5 each (3 muffins for $5), and the remaining muffins are $2 each. So first, figure out how many 3-packs she buys. 10 muffins. Let\u0027s see: 3 packs would be 9 muffins, which costs 3*$5 = $15. Then the remaining muffins are 10 - 9 = 1 muffin. That one muffin is bought at $2 each, so $2. So total cost is $15 + $2 = $17.\n\nWait, but let: is there another way? Like, maybe she buys 2 packs (6 muffins) and then 4 muffins at $2 each? But the problem says \"using as many 3-packs as possible\". So she should maximize the number of 3-packs. So 10 muffins: 3 packs (9 muffins) leaves 1 muffin. So that\u0027s the maximum number of 3-packs possible. So 3 packs cost $15, 1 muffin at $2. Total $17.\n\nWait, but let me confirm. 3 packs is 9 muffins"
+                                                         }
+                                    }
+                    }
+                ]
+}

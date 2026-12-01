@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local AI Hub</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1115">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #16181d; --muted: #646b78; --line: #e3e6eb;
+    --accent: #2f6fed; --ok: #1f9d55; --warn: #c98a00; --bad: #d64545; --off: #8a919e;
+    --bar: #e9ecf1; --model: #2f6fed; --lease: #8b5cf6; --other: #a7adb8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #171a21; --text: #e7e9ee; --muted: #9aa1ad; --line: #262a33;
+      --accent: #6b9bff; --bar: #232733; --other: #4a5060;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px; max-width: 1100px; margin: 0 auto; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+          background: var(--card); border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--off); }
+  .on .dot, .running .dot { background: var(--ok); }
+  .starting .dot, .stopping .dot, .unhealthy .dot { background: var(--warn); }
+  .error .dot { background: var(--bad); }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 32px; display: grid; gap: 16px;
+         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+  .wide { grid-column: 1 / -1; }
+  .big { font-size: 20px; font-weight: 600; word-break: break-all; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .bar { height: 12px; background: var(--bar); border-radius: 6px; overflow: hidden; display: flex; margin: 10px 0 6px; }
+  .bar span { display: block; height: 100%; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .name { flex: 1; min-width: 0; }
+  .row .name small { display: block; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  button, .btn { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; white-space: nowrap; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px;
+        max-height: 360px; overflow: auto; white-space: pre-wrap; word-break: break-all; margin: 8px 0 0; }
+  .err { color: var(--bad); font-size: 13px; }
+  .empty { color: var(--muted); font-size: 13px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Local AI Hub</h1>
+  <span id="state" class="pill"><span class="dot"></span><span>…</span></span>
+</header>
+<main>
+  <section>
+    <h2>Model</h2>
+    <div class="big" id="model">—</div>
+    <div class="muted" id="model-sub"></div>
+    <div class="bar" id="vram-bar"></div>
+    <div class="legend">
+      <span><i style="background:var(--other)"></i>Other apps</span>
+      <span><i style="background:var(--model)"></i>Model</span>
+      <span><i style="background:var(--lease)"></i>Leases</span>
+    </div>
+    <div class="muted" id="vram-text" style="margin-top:6px"></div>
+  </section>
+  <section>
+    <h2>Open</h2>
+    <div class="links" id="links"></div>
+    <p class="muted" id="message" style="margin-bottom:0"></p>
+  </section>
+  <section>
+    <h2>Queue</h2>
+    <div id="queue"></div>
+  </section>
+  <section>
+    <h2>GPU leases</h2>
+    <div id="leases"></div>
+  </section>
+  <section class="wide">
+    <h2>Apps</h2>
+    <div id="apps"></div>
+  </section>
+  <section class="wide">
+    <h2>Services</h2>
+    <div id="services"></div>
+    <pre id="log" hidden></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mb = (n) => n == null ? "—" : (n >= 1024 ? (n/1024).toFixed(1) + " GB" : n + " MB");
+let openLog = null;
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error((await r.text()) || r.status);
+  return r.headers.get("content-type")?.includes("json") ? r.json() : r.text();
+}
+
+function pill(state, text) {
+  return `<span class="pill ${esc(state)}"><span class="dot"></span>${esc(text ?? state)}</span>`;
+}
+
+function render(s) {
+  const st = $("state");
+  st.className = "pill " + s.state;
+  st.lastElementChild.textContent = s.state === "on" ? "On" : s.message;
+  $("message").textContent = s.app_errors?.length ? "Manifest problems: " + s.app_errors.join("; ") : "";
+
+  const a = s.arbiter;
+  $("model").textContent = a?.loaded_model || (s.state === "off" ? "Hub is off" : "No model loaded");
+  $("model-sub").textContent = a ? `default: ${a.model_server?.default_model} · swap policy: ${a.swap_policy} · API v${a.api_version}` : "";
+
+  const g = s.gpu;
+  const bar = $("vram-bar");
+  if (g) {
+    const model = a?.model_vram_mb || 0, leases = a?.leases_mb || 0;
+    const other = Math.max(0, g.used_mb - model - leases);
+    const pct = (n) => (100 * n / g.total_mb).toFixed(2) + "%";
+    bar.innerHTML = `<span style="width:${pct(other)};background:var(--other)"></span>` +
+                    `<span style="width:${pct(model)};background:var(--model)"></span>` +
+                    `<span style="width:${pct(leases)};background:var(--lease)"></span>`;
+    $("vram-text").textContent = `${g.name}: ${mb(g.used_mb)} of ${mb(g.total_mb)} in use` +
+      (a ? ` · arbiter budget ${mb(a.budget_mb)}, free ${mb(a.free_mb)}` : "");
+  } else { bar.innerHTML = ""; $("vram-text").textContent = "No NVIDIA GPU visible"; }
+
+  const links = [];
+  if (s.chat_url) links.push(`<a class="btn primary" href="${esc(s.chat_url)}" target="_blank" rel="noopener">Open chat</a>`);
+  for (const app of s.apps) {
+    const url = s.public_urls[app.name] || app.local_url;
+    links.push(`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">${esc(app.title)}</a>`);
+  }
+  $("links").innerHTML = links.join("") || `<span class="empty">Nothing to open while the hub is off.</span>`;
+
+  if (a && (a.active.length || a.waiting.length)) {
+    const rows = [...a.active.map(x => [x.client, x.priority, x.model, "running " + x.running_s + "s"]),
+                  ...a.waiting.map(x => [x.client, x.priority, x.kind === "lease" ? "lease " + mb(x.vram_mb) : x.model, "waiting " + x.waiting_s + "s"])];
+    $("queue").innerHTML = `<table><tr><th>Client</th><th>Priority</th><th>Model</th><th>State</th></tr>` +
+      rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + `</table>`;
+  } else $("queue").innerHTML = `<span class="empty">Idle.</span>`;
+
+  if (a && a.leases.length) {
+    $("leases").innerHTML = `<table><tr><th>Client</th><th>VRAM</th><th>Status</th><th>Expires</th></tr>` +
+      a.leases.map(l => `<tr><td>${esc(l.client)}</td><td>${mb(l.vram_mb)}</td><td>${esc(l.status)}</td>` +
+        `<td>${l.expires_at ? Math.max(0, Math.round(l.expires_at - Date.now()/1000)) + "s" : "—"}</td></tr>`).join("") + `</table>`;
+  } else $("leases").innerHTML = `<span class="empty">No leases.</span>`;
+
+  $("apps").innerHTML = s.apps.length ? s.apps.map(app => {
+    const running = app.state === "running" || app.state === "starting";
+    return `<div class="row"><div class="name"><b>${esc(app.title)}</b>` +
+      `<small>${esc(app.description || app.local_url)}${app.public_hostname ? " · " + esc(s.public_urls[app.name] || app.public_hostname) : ""}</small></div>` +
+      pill(app.state) +
+      (s.state === "off" ? "" : `<button onclick="appAction('${esc(app.name)}','${running ? "stop" : "start"}')">${running ? "Stop" : "Start"}</button>`) +
+      `</div>`;
+  }).join("") : `<span class="empty">No registered apps. Add a hub-app.yaml path under apps.manifests in config.yaml.</span>`;
+
+  $("services").innerHTML = s.services.length ? s.services.map(svc =>
+    `<div class="row"><div class="name"><b>${esc(svc.title)}</b><small>${esc(svc.error || (svc.uptime_s != null ? "up " + Math.round(svc.uptime_s/60) + " min" : ""))}${svc.restarts ? " · restarts: " + svc.restarts : ""}</small></div>` +
+    pill(svc.state) + `<button onclick="showLog('${esc(svc.name)}')">Log</button></div>`).join("")
+    : `<span class="empty">Hub is off.</span>`;
+}
+
+async function appAction(name, action) {
+  try { await api(`/api/apps/${encodeURIComponent(name)}/${action}`, {method: "POST"}); }
+  catch (e) { alert(e.message); }
+  refresh();
+}
+
+async function showLog(name) {
+  const pre = $("log");
+  if (openLog === name) { openLog = null; pre.hidden = true; return; }
+  openLog = name; pre.hidden = false; pre.textContent = "Loading…";
+  try { pre.textContent = await api(`/api/logs/${encodeURIComponent(name)}?lines=300`) || "(empty)"; pre.scrollTop = pre.scrollHeight; }
+  catch (e) { pre.textContent = e.message; }
+}
+
+async function refresh() {
+  try { render(await api("/api/status")); }
+  catch (e) { const st = $("state"); st.className = "pill error"; st.lastElementChild.textContent = "Unreachable"; }
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# ---- secrets & real config (commit only the *.example files) ----
+.env
+.env.*
+!.env.example
+config.yaml
+config.local.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+cert.pem
+# Cloudflare tunnel credentials / origin certs
+*.json.cred
+infra/cloudflared/*.json
+infra/cloudflared/config.yml
+.cloudflared/
+.wrangler/
+.dev.vars
+infra/worker/wrangler.toml
+
+# ---- runtime data (chat history, DBs, logs, state) ----
+data/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- model weights ----
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.onnx
+
+# ---- python ----
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ---- node ----
+node_modules/
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store

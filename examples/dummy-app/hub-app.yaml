@@ -1,0 +1,11 @@
+# A minimal hub app: proves the registry, hostname routing and GPU leases work.
+name: dummy-app
+display_name: "Dummy App"
+description: "Test app: takes a GPU lease and asks the arbiter for one completion."
+start: "python dummy_app.py --port 8790"
+stop: "http://127.0.0.1:8790/api/shutdown"
+health: "http://127.0.0.1:8790/health"
+local_url: "http://127.0.0.1:8790"
+public_hostname: "dummy"
+autostart_with_hub: false
+requires_arbiter_api: ">=1.0,<2"

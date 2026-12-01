@@ -1,0 +1,68 @@
+# Local AI Hub configuration.
+# Copy to config.yaml (gitignored) and edit. scripts\setup.ps1 does this for you.
+# Relative paths are relative to this file's folder.
+
+hub:
+  data_dir: data                 # chat history, logs, state, secrets (gitignored)
+  keep_awake_while_on: true      # Windows power request while On; normal sleep rules when Off
+  start_timeout_s: 240
+  stop_timeout_s: 45             # how long apps get to save on Off
+  preload_default_model: true    # load the default model right after switching On
+  watchdog_interval_s: 15        # health checks; dead/unhealthy services are restarted
+  vram_free_tolerance_mb: 300    # Off is "clean" when VRAM is back within this of the pre-On baseline
+
+model_server:
+  kind: ollama                   # ollama | openai (any OpenAI-compatible server, no load/unload control)
+  exe: ollama                    # or a full path to ollama.exe
+  host: 127.0.0.1
+  port: 11434
+  models_dir: D:/AI/ollama/models
+  default_model: qwen3:8b        # chosen in BENCHMARKS.md
+  keep_alive: 30m                # unload after this long idle (the arbiter can always reload)
+  context_length: 8192
+  env: {}                        # extra OLLAMA_* variables
+
+arbiter:
+  host: 127.0.0.1                # never expose: not routed through the tunnel
+  port: 8600
+  max_concurrency: 1             # LLM requests running at once (one model, one queue)
+  swap_policy: warn              # allow | warn | block a model swap while another app has work queued
+  default_priority: normal       # for clients that send no X-Priority
+  gpu_budget_mb: auto            # auto = free VRAM at arbiter start minus gpu_reserve_mb
+  gpu_reserve_mb: 400
+  default_model_vram_mb: 5800    # VRAM estimate for a model never measured yet
+  queue_timeout_s: 300           # 503 + Retry-After if a request waits longer
+  request_timeout_s: 900
+  max_lease_seconds: 1800
+  aliases:
+    default: qwen3:8b
+  api_key: null                  # optional: require "Authorization: Bearer <key>" from local apps
+
+chat:
+  enabled: true
+  host: 127.0.0.1
+  port: 8080
+  exe: .venv-webui/Scripts/open-webui.exe   # installed by chat\install.ps1
+  client_name: open-webui
+  priority: interactive          # chat jumps the queue
+  env: {}                        # extra Open WebUI env vars (see chat/README.md)
+
+dashboard:
+  host: 127.0.0.1
+  port: 8601
+
+tunnel:
+  enabled: false                 # turn on after infra/README.md setup
+  exe: cloudflared
+  tunnel: local-ai-hub
+  credentials_file: data/cloudflared/tunnel.json
+  domain: example.com            # your domain on Cloudflare
+  chat_hostname: ai              # -> ai.example.com
+  dashboard_hostname: hub        # -> hub.example.com
+  metrics: 127.0.0.1:20241
+  access:                        # optional second check of the Cloudflare Access JWT
+    team_domain: null            # e.g. yourteam.cloudflareaccess.com
+    audiences: []                # Access application AUD tag(s)
+
+apps:
+  manifests: []                  # paths to app repos (or their hub-app.yaml), e.g. ../neverending-lane

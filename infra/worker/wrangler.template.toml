@@ -1,0 +1,8 @@
+# Template: scripts\deploy-worker.ps1 renders this into wrangler.toml (gitignored)
+# with the routes for your domain and registered apps.
+name = "local-ai-hub-offline"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+# ROUTES_PLACEHOLDER

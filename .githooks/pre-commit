@@ -1,0 +1,10 @@
+#!/bin/sh
+# Block commits that contain secrets. Installed by: git config core.hooksPath .githooks
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --redact --no-banner --exit-code 1 || {
+    echo "gitleaks found a possible secret in the staged changes. Commit blocked." >&2
+    exit 1
+  }
+else
+  echo "warning: gitleaks not installed; skipping secret scan (winget install Gitleaks.Gitleaks)" >&2
+fi
