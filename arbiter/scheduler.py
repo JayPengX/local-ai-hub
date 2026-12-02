@@ -421,7 +421,9 @@ class GpuScheduler:
         if self.loaded_model == t.model:
             return "admit"
         if self.loaded_model is None:
-            if need > self.cfg.budget_mb - self.leases_mb:
+            # only leases can make a model wait; a model bigger than the whole budget still runs
+            # (the model server spills layers to the CPU) instead of queueing forever
+            if self.leases_mb and need > self.cfg.budget_mb - self.leases_mb:
                 return "wait"  # leases hold the GPU; wait for them
             self.loaded_model, self.loaded_vram_mb = t.model, need
             self._event("model_load", model=t.model, client=t.client)
@@ -435,7 +437,7 @@ class GpuScheduler:
                 f"model {self.loaded_model!r} is in use by {', '.join(holders)}; "
                 f"swap to {t.model!r} is blocked by policy"
             )
-        if need > self.cfg.budget_mb - self.leases_mb:
+        if self.leases_mb and need > self.cfg.budget_mb - self.leases_mb:
             return "wait"
         if holders and self.cfg.swap_policy == SwapPolicy.WARN:
             t.warnings.append(

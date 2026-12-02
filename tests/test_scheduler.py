@@ -306,3 +306,24 @@ def test_priority_parse():
     assert Priority.parse(None, N) is N
     with pytest.raises(ValueError):
         Priority.parse("urgent", N)
+
+
+async def test_model_bigger_than_budget_still_runs_without_leases():
+    # other apps took most of the VRAM at start: the model must still run (spilling to CPU)
+    # rather than queue until it times out
+    s, _ = make()
+    s.cfg.budget_mb = 3000
+    async with s.llm_slot("chat", I, "big-model"):
+        assert s.loaded_model == "big-model"
+
+
+async def test_model_bigger_than_room_waits_while_a_lease_holds_the_gpu():
+    s, _ = make()
+    lease = await s.request_lease("art", 4000, B, max_seconds=60)
+    await s.wait_lease(lease.id, 1)
+    t = asyncio.create_task(s.acquire_llm("chat", I, "m1"))
+    await settle()
+    assert not t.done()
+    s.release_lease(lease.id)
+    ticket = await asyncio.wait_for(t, 1)
+    s.release_llm(ticket)

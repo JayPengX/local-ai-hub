@@ -97,6 +97,13 @@ def create_app(
                 loaded = models[0].vram_mb
         except Exception:
             pass
+        try:  # first guess for models never loaded yet: file size + room for the context
+            sizes = await backend.model_sizes() if hasattr(backend, "model_sizes") else {}
+            for name, mb in sizes.items():
+                if mb:
+                    scheduler.model_vram.setdefault(name, int(mb * 1.15) + 300)
+        except Exception:
+            pass
         sched_cfg.budget_mb = compute_budget(cfg, loaded)
         log.info("GPU budget for the arbiter: %s MB", sched_cfg.budget_mb)
         scheduler.start()

@@ -34,6 +34,12 @@ class OllamaBackend:
             out.append(LoadedModel(name=m.get("name") or m.get("model"), vram_mb=vram))
         return out
 
+    async def model_sizes(self) -> dict[str, int]:
+        """Installed models and their file size in MB (a good first guess of their VRAM)."""
+        r = await self._client.get("/api/tags")
+        r.raise_for_status()
+        return {m["name"]: int(m.get("size") or 0) // (1024 * 1024) for m in r.json().get("models", []) or []}
+
     async def unload(self, model: str) -> None:
         r = await self._client.post(
             "/api/generate", json={"model": model, "keep_alive": 0}, timeout=60.0
