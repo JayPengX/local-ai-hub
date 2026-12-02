@@ -22,6 +22,8 @@ class HubSettings(BaseModel):
     watchdog_interval_s: float = 15.0
     # VRAM (MB) above the pre-On baseline still counted as "freed" after Off
     vram_free_tolerance_mb: int = 300
+    # localhost port the tray listens on so shortcuts can say "turn on and open X"
+    control_port: int = 8602
 
 
 class ChatSettings(BaseModel):

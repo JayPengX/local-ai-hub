@@ -222,11 +222,101 @@ class TrayApp:
             except Exception:
                 log.debug("tooltip refresh failed", exc_info=True)
 
-    def run(self) -> None:
+    # ------------------------------------------------------- one-click open
+    def target_url(self, target: str) -> tuple[str, str | None, str] | None:
+        """(title, health url, page url) for 'chat', 'dashboard' or a registered app name."""
+        if target == "chat":
+            return "Chat", f"{self.cfg.chat.url}/health", self.cfg.chat.url
+        if target == "dashboard":
+            return "Dashboard", f"{self.cfg.dashboard.url}/health", self.cfg.dashboard.url
+        app = next((a for a in self.hub.apps if a.name == target), None)
+        if app:
+            return app.title, app.health, app.local_url
+        return None
+
+    def open_target(self, target: str) -> None:
+        """Turn the hub on if needed, make sure the target runs, then open it in the browser."""
+        def work():
+            import httpx
+
+            t = self.target_url(target)
+            if t is None:
+                log.warning("open: unknown target %r", target)
+                return
+            title, health, url = t
+            if self.hub.state != HubState.ON:
+                self._notify(f"Starting {title}… it opens by itself when ready (about a minute).")
+                self.hub.turn_on()
+            if target not in ("chat", "dashboard"):
+                try:
+                    self.hub.start_app(target)
+                except Exception:
+                    log.exception("could not start %s", target)
+            deadline = time.time() + 300
+            while health and time.time() < deadline:
+                try:
+                    if httpx.get(health, timeout=3).status_code < 500:
+                        break
+                except httpx.HTTPError:
+                    pass
+                time.sleep(1.5)
+            webbrowser.open(url)
+
+        threading.Thread(target=work, daemon=True, name=f"open-{target}").start()
+
+    def _notify(self, text: str) -> None:
+        try:
+            self.icon.notify(text, "Local AI Hub")
+        except Exception:
+            pass
+
+    def _control_server(self) -> None:
+        """Tiny localhost endpoint so desktop shortcuts can reach the running tray."""
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        from urllib.parse import parse_qs, urlparse
+
+        app = self
+
+        class H(BaseHTTPRequestHandler):
+            def _reply(self, code: int, body: dict):
+                raw = json.dumps(body).encode()
+                self.send_response(code)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+
+            def do_GET(self):
+                if urlparse(self.path).path == "/state":
+                    return self._reply(200, {"state": app.hub.state.value})
+                self._reply(404, {"error": "not found"})
+
+            def do_POST(self):
+                u = urlparse(self.path)
+                if u.path == "/open":
+                    target = parse_qs(u.query).get("target", ["neverending-lane"])[0]
+                    app.open_target(target)
+                    return self._reply(202, {"ok": True, "target": target})
+                self._reply(404, {"error": "not found"})
+
+            def log_message(self, *a):
+                pass
+
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", self.cfg.hub.control_port), H)
+        except OSError as exc:
+            log.warning("control port unavailable: %s", exc)
+            return
+        threading.Thread(target=srv.serve_forever, daemon=True, name="control").start()
+
+    def run(self, open_target: str | None = None) -> None:
         def setup(icon):
             icon.visible = True
+            self._control_server()
             threading.Thread(target=self._tooltip_loop, daemon=True).start()
-            if self.hub.remembered_state() == "on":
+            if open_target:
+                self.open_target(open_target)
+            elif self.hub.remembered_state() == "on":
                 self._run(self.hub.turn_on)
             self.refresh()
 
@@ -256,10 +346,22 @@ def main(argv: list[str] | None = None) -> None:
 
     p = argparse.ArgumentParser(prog="tray")
     p.add_argument("--config", default=None)
+    p.add_argument("--open", default=None, metavar="TARGET",
+                   help="turn the hub on and open chat, dashboard or an app (e.g. neverending-lane)")
     args = p.parse_args(argv)
     cfg = load(Path(args.config) if args.config else None)
     setup_logging(cfg)
     if not single_instance():
-        log.info("tray already running; exiting")
+        if args.open:  # hand the request to the tray that is already running
+            import urllib.request
+
+            req = urllib.request.Request(
+                f"http://127.0.0.1:{cfg.hub.control_port}/open?target={args.open}", method="POST")
+            try:
+                urllib.request.urlopen(req, timeout=5)
+            except Exception:
+                log.exception("could not reach the running tray")
+        else:
+            log.info("tray already running; exiting")
         return
-    TrayApp(cfg).run()
+    TrayApp(cfg).run(open_target=args.open)
